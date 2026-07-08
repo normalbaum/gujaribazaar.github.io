@@ -10,7 +10,7 @@ legacy_id: 32
 
 The research conducted into the Riverfront Project showed no clear plans for the relocation of this market, and all our findings indicated a severe threat to the livelihoods of the thousands of individuals and families associated with the market, as well as their exclusion from decision-making processes about the future of the market.
 
-Newspaper articles (link to timeline “press” filter) were one of the main links providing information as to what would happen to the bazaar and how due to the revamping of the river front the bazaar would change. Many questions arise like whether the current vendors of the Gujari would get the space to sell their wares, where this market would be located, etc. These pictures providing a glimpse of the ‘new look’ for the bazaar appear to be completely lacking the essence, that is an integral feature of the market.
+Newspaper articles (see the <a href="/time-line/">timeline</a>) were one of the main links providing information as to what would happen to the bazaar and how due to the revamping of the river front the bazaar would change. Many questions arise like whether the current vendors of the Gujari would get the space to sell their wares, where this market would be located, etc. These pictures providing a glimpse of the ‘new look’ for the bazaar appear to be completely lacking the essence, that is an integral feature of the market.
 
 &nbsp;
 

@@ -58,13 +58,21 @@ var s=map[m[1]];if(s)location.replace("/"+s+"/");})();
 </script>"""
 
 def nav_html(current=""):
-    items = [("/", "Home"), ("/time-line/", "Timeline"), ("/news/", "News"),
-             ("/documents/", "Documents"), ("/contact/", "Contact")]
+    items = [(f"/{SECTION_SLUG[s]}/", s) for s in SECTION_ORDER]
+    items += [("/time-line/", "Time Line"),
+              ("/lives-livelihood-and-community/", "Lives"),
+              ("/news/", "Updates"), ("/contact/", "Contact")]
     out = []
     for href, label in items:
         cur = ' aria-current="page"' if href == current else ""
         out.append(f'<a href="{href}"{cur}>{label}</a>')
     return '<nav class="topnav" aria-label="Primary">' + "".join(out) + "</nav>"
+
+def act_bar():
+    items = [("/write-a-letter/", "Write a Letter"), ("/organize-an-exhibition/", "Organize an Exhibition"),
+             ("/press/", "Press"), ("/documents/", "Documents")]
+    return ('<nav class="actbar ui" aria-label="Take part">' +
+            "".join(f'<a href="{h}">{t}</a>' for h, t in items) + "</nav>")
 
 def shell(title, description, path, body, current="", ldjson="", extra_head=""):
     canonical = SITE + path
@@ -91,10 +99,15 @@ def shell(title, description, path, body, current="", ldjson="", extra_head=""):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
+<header class="sitehead">
+<div class="topbar">
   <a class="wordmark ui" href="/">GUJARI <span>BAZAAR</span></a>
+  {act_bar()}
+</div>
+<div class="navrow">
   {nav_html(current)}
   <div class="sunday ui">The market gathers <b>every Sunday</b> \u00b7 Sabarmati riverbed, Ahmedabad</div>
+</div>
 </header>
 <main id="main">
 {body}
@@ -102,7 +115,7 @@ def shell(title, description, path, body, current="", ldjson="", extra_head=""):
 <p class="langs ui">Read in <b>English</b> \u00b7 \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 <i>(coming)</i> \u00b7 \u0939\u093f\u0928\u094d\u0926\u0940 <i>(coming)</i></p>
 <footer>
   <div class="footgrid">
-    <div>{SITE_NAME} \u00b7 {TAGLINE}<br>Ahmedabad Gujari Association</div>
+    <div>{SITE_NAME} \u00b7 {TAGLINE}<br>\u00a9 Ahmedabad Gujari Association, a Registered Trust</div>
     <nav class="footnav" aria-label="Sections">{footer_nav()}</nav>
     <div>Photographs by Navdeep Mathur, Prachi Chaudhari,<br>Vineet Diwadkar, Dia and collaborators</div>
   </div>
@@ -183,6 +196,7 @@ def build():
          "location": {"@type": "Place", "address": {"@type": "PostalAddress",
                       "addressLocality": "Ahmedabad", "addressRegion": "Gujarat",
                       "addressCountry": "IN"}}}]) + "</script>")
+    updates_list = "".join(f"<p>{esc(n['title'])}</p>" for n in news[:3]) or "<p>News and updates.</p>"
     tiles = ""
     for s in SECTION_ORDER:
         sec = sections[SECTION_SLUG[s]]
@@ -212,11 +226,11 @@ def build():
     <div class="cloth">{tiles}</div>
   </div>
 </section>
-<section>
-  <div class="prose">
-    <p class="eyebrow"><a href="/time-line/">Timeline of a heritage bazaar</a></p>
-    <h2>Events around the market, year by year.</h2>
-    <p><a href="/time-line/">Open the timeline</a> to follow the market's history, the riverfront development, and the community's response.</p>
+<section aria-label="From the site">
+  <div class="wide panels3">
+    <a class="panel" href="/news/"><h3>Updates</h3>{updates_list}</a>
+    <a class="panel" href="/time-line/"><h3>Timeline of a Heritage Bazaar</h3><p>Experience a timeline of events surrounding the bazaar.</p></a>
+    <a class="panel" href="/lives-livelihood-and-community/"><h3>Lives, Livelihood and Community</h3><p>Find out more about the life of the people behind the bazaar. Three short films made with the traders.</p></a>
   </div>
 </section>
 <section class="act">

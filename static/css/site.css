@@ -81,3 +81,18 @@ footer{padding:36px 5vw 46px;border-top:1px solid var(--rule);font-family:'Anek 
 .newslist article{border-bottom:1px solid var(--rule);padding:18px 0}
 .newslist time{font-family:'Anek Latin';font-size:13px;color:var(--dust)}
 @media(max-width:760px){.hero{min-height:62vh}section,.pagebody{padding:7vh 6vw}}
+.sitehead{position:sticky;top:0;z-index:9;background:rgba(250,246,238,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--rule)}
+.sitehead .topbar{position:static;border-bottom:1px solid var(--rule);background:var(--ink)}
+.sitehead .topbar .wordmark{color:#fff}
+.actbar{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:13.5px;font-weight:600}
+.actbar a{color:#EFD9DD;text-decoration:none;padding:3px 0}
+.actbar a:hover{color:#fff;text-decoration:underline}
+.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;padding:10px 5vw}
+.panels3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.panel{display:block;border:1px solid var(--rule);background:#fff;padding:22px;text-decoration:none;color:var(--ink)}
+.panel:hover{border-color:var(--red)}
+.panel h3{margin:0 0 10px;font-size:19px;color:var(--red)}
+.panel p{margin:0 0 6px;font-size:15.5px;font-family:Newsreader,serif;color:#57493F}
+.filmwrap{position:relative;aspect-ratio:16/9;margin:12px 0 34px;background:#000}
+.filmwrap iframe{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:900px){.navrow .sunday{display:none}}
