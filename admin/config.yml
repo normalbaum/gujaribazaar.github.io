@@ -1,0 +1,57 @@
+backend:
+  name: github
+  repo: OWNER/OWNER.github.io   # replace both OWNER with the GitHub username after Phase 2
+  branch: main
+  base_url: https://sveltia-cms-auth.WORKER.workers.dev  # set after Phase 4 auth setup
+
+media_folder: static/media/contributed
+public_folder: /media/contributed
+
+collections:
+  - name: pages
+    label: Pages
+    folder: content/pages
+    extension: md
+    create: true
+    slug: "{{fields.title | slugify}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: section, label: Section, widget: select,
+          options: ["Current Situation", "History", "Operations", "Threats", "Community Response", "Act", "Standalone"] }
+      - { name: order, label: Order within section, widget: number, default: 9 }
+      - { name: legacy_id, label: Legacy page id (leave blank for new pages), widget: string, required: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: timeline
+    label: Timeline events
+    folder: content/timeline
+    extension: md
+    create: true
+    slug: "{{fields.date}}-{{fields.title | slugify}}"
+    sortable_fields: [date]
+    fields:
+      - { name: title, label: Event title, widget: string }
+      - { name: date, label: Date (used for ordering), widget: string, hint: "YYYY-MM-DD" }
+      - { name: label, label: Year label shown on the page, widget: string, hint: "e.g. 1954 or c. 1414" }
+      - { name: body, label: Description, widget: markdown }
+
+  - name: news
+    label: News
+    folder: content/news
+    extension: md
+    create: true
+    slug: "{{fields.date}}-{{fields.title | slugify}}"
+    fields:
+      - { name: title, label: Headline, widget: string }
+      - { name: date, label: Date, widget: string, hint: "YYYY-MM-DD" }
+      - { name: body, label: Article, widget: markdown }
+
+  - name: sections
+    label: Section introductions
+    folder: content/sections
+    extension: md
+    create: false
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: One-line description, widget: string }
+      - { name: order, label: Order, widget: number }
