@@ -16,9 +16,9 @@ While once the market’s area extended approximately 1 square kilometer west be
 Most people under this category are customers who have purchased goods from the market. Most, but not all, traders use other means of transport to accommodate the large quantity of goods they must bring to the market.
 
 &nbsp;
-<h3>Hand Cart</h3><figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0083-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-143" title="Hand Carts at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0083-1024x685.jpg" alt="Hand Carts at the Gujari Bazaar" width="640" height="428" /></a><figcaption></figcaption></figure>
+<h3>Hand Cart</h3><figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0083-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-143" title="Hand Carts at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0083-1024x685.jpg" alt="Hand Carts at the Gujari Bazaar" width="640" height="428" /></a><figcaption>Hand Carts at the Gujari Bazaar</figcaption></figure>
 
-<figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0464-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-144" title="Hand Carts at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0464-1024x685.jpg" alt="Hand Carts at the Gujari Bazaar" width="640" height="428" /></a><figcaption></figcaption></figure>
+<figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0464-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-144" title="Hand Carts at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0464-1024x685.jpg" alt="Hand Carts at the Gujari Bazaar" width="640" height="428" /></a><figcaption>Hand Carts at the Gujari Bazaar</figcaption></figure>
 
 &nbsp;
 
@@ -27,9 +27,9 @@ Most people under this category are customers who have purchased goods from the 
 Most vendors transport their good to the Gujari Bazaar by hand cart. Many traders will use their hand cart to display their goods; some prefer to lay out their goods on ground coverings instead.
 
 &nbsp;
-<h3>Cycle Cart</h3><figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0474-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-145" title="Cycle Rikshas at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0474-1024x685.jpg" alt="Cycle Rikshas at the Gujari Bazaar" width="640" height="428" /></a><figcaption></figcaption></figure>
+<h3>Cycle Cart</h3><figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0474-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-145" title="Cycle Rikshas at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20101121_0474-1024x685.jpg" alt="Cycle Rikshas at the Gujari Bazaar" width="640" height="428" /></a><figcaption>Cycle Rikshas at the Gujari Bazaar</figcaption></figure>
 
-<figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0065-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-146" title="Cycle Rikshas at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0065-1024x685.jpg" alt="Cycle Rikshas at the Gujari Bazaar" width="640" height="428" /></a><figcaption></figcaption></figure>
+<figure><a href="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0065-1024x685.jpg"><img loading="lazy" decoding="async" class=" wp-image-146" title="Cycle Rikshas at the Gujari Bazaar" src="/media/2011/12/Vineet_Diwadkar-Gujari_Bazaar20100810_0065-1024x685.jpg" alt="Cycle Rikshas at the Gujari Bazaar" width="640" height="428" /></a><figcaption>Cycle Rikshas at the Gujari Bazaar</figcaption></figure>
 
 Many traders who set up their goods on charpais or on the ground generally transport their goods to and from the Gujari Bazaar via cycle cart. The cart is parked for the duration of the market.
 <h3>Auto Rickshaw</h3>
