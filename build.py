@@ -53,7 +53,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 LEGACY_REDIRECT_JS = """<script>
 (function(){var m=location.search.match(/[?&](?:page_id|p)=(\\d+)/);if(!m)return;
-var map={"9":"people","11":"planning","13":"battle","20":"convergence","22":"democratic","24":"community","26":"organization","28":"goods","30":"methods","32":"threatened","34":"markets","36":"heritage","38":"action","40":"participatory","42":"international","44":"response","75":"current-situation","77":"history","79":"operations","81":"community-response","83":"threats","270":"time-line","409":"write-a-letter","412":"organize-an-exhibition","414":"press","416":"documents","435":"lives-livelihood-and-community","545":"contact","812":"news","818":"news"};
+var map={"9":"people","11":"planning","13":"battle","20":"convergence","22":"democratic","24":"community","26":"organization","28":"goods","30":"methods","32":"threatened","34":"markets","36":"heritage","38":"action","40":"participatory","42":"international","44":"response","75":"current-situation","77":"history","79":"operations","81":"community-response","83":"threats","270":"time-line","409":"documents","412":"documents","414":"press","416":"documents","435":"lives-livelihood-and-community","545":"contact","812":"news","818":"news"};
 var s=map[m[1]];if(s)location.replace("/"+s+"/");})();
 </script>"""
 
@@ -61,7 +61,7 @@ def nav_html(current=""):
     items = [(f"/{SECTION_SLUG[s]}/", s) for s in SECTION_ORDER]
     items += [("/time-line/", "Time Line"),
               ("/lives-livelihood-and-community/", "Lives"),
-              ("/news/", "Updates"), ("/contact/", "Contact")]
+              ("/documents/", "Documents"), ("/contact/", "Contact")]
     out = []
     for href, label in items:
         cur = ' aria-current="page"' if href == current else ""
@@ -102,7 +102,6 @@ def shell(title, description, path, body, current="", ldjson="", extra_head=""):
 <header class="sitehead">
 <div class="topbar">
   <a class="wordmark ui" href="/">GUJARI <span>BAZAAR</span></a>
-  {act_bar()}
 </div>
 <div class="navrow">
   {nav_html(current)}
@@ -117,7 +116,7 @@ def shell(title, description, path, body, current="", ldjson="", extra_head=""):
   <div class="footgrid">
     <div>{SITE_NAME} \u00b7 {TAGLINE}<br>\u00a9 Ahmedabad Gujari Association, a Registered Trust</div>
     <nav class="footnav" aria-label="Sections">{footer_nav()}</nav>
-    <div>Photographs by Navdeep Mathur, Prachi Chaudhari,<br>Vineet Diwadkar, Dia and collaborators</div>
+    <div>Photographs by the project team</div>
   </div>
 </footer>
 </body>
@@ -125,9 +124,8 @@ def shell(title, description, path, body, current="", ldjson="", extra_head=""):
 
 def footer_nav():
     links = [(f"/{SECTION_SLUG[s]}/", s) for s in SECTION_ORDER]
-    links += [("/time-line/", "Timeline"), ("/news/", "News"), ("/write-a-letter/", "Write a letter"),
-              ("/organize-an-exhibition/", "Organize an exhibition"), ("/press/", "Press"),
-              ("/documents/", "Documents"), ("/contact/", "Contact")]
+    links += [("/time-line/", "Time Line"), ("/lives-livelihood-and-community/", "Lives"),
+              ("/press/", "Press"), ("/documents/", "Documents"), ("/contact/", "Contact")]
     return "".join(f'<a href="{h}">{esc(t)}</a>' for h, t in links)
 
 def crumbs(items):
@@ -208,7 +206,7 @@ def build():
   <div class="veil"></div>
   <div class="inner">
     <span class="est ui">A people's market \u00b7 est. c. 1414</span>
-    <h1>Six hundred years of Sunday.</h1>
+    <h1>A People\u2019s Market in Ahmedabad.</h1>
     <p>Ahmedabad's Gujari Bazaar is a trader-organized market, democratically governed by the member-elected Ahmedabad Gujari Association: Hindu and Muslim traders side by side, two in five of them women. It is an invaluable part of the city's living heritage. And it is under threat.</p>
   </div>
 </header>
@@ -228,23 +226,12 @@ def build():
 </section>
 <section aria-label="From the site">
   <div class="wide panels3">
-    <a class="panel" href="/news/"><h3>Updates</h3>{updates_list}</a>
     <a class="panel" href="/time-line/"><h3>Timeline of a Heritage Bazaar</h3><p>Experience a timeline of events surrounding the bazaar.</p></a>
     <a class="panel" href="/lives-livelihood-and-community/"><h3>Lives, Livelihood and Community</h3><p>Find out more about the life of the people behind the bazaar. Three short films made with the traders.</p></a>
+    <a class="panel" href="/documents/"><h3>Documents &amp; Research</h3><p>Letters, legal records, press and the scholarship written about the market.</p></a>
   </div>
 </section>
-<section class="act">
-  <div class="wide">
-    <p class="eyebrow">Take part</p>
-    <h2>The market survives when people act.</h2>
-    <div class="actgrid ui">
-      <a class="actbtn" href="/write-a-letter/">Write a letter</a>
-      <a class="actbtn" href="/organize-an-exhibition/">Organize an exhibition</a>
-      <a class="actbtn" href="/press/">Press</a>
-      <a class="actbtn" href="/documents/">Documents</a>
-    </div>
-  </div>
-</section>"""
+"""
     write("/index.html", shell(f"{SITE_NAME} \u2014 {TAGLINE}",
           "Ahmedabad's Gujari Bazaar: a 600-year-old trader-organized Sunday market on the Sabarmati riverbed, its history, community, and the fight for its survival.",
           "/", home_body, current="/", ldjson=ld,
@@ -307,6 +294,15 @@ def build():
             c, cld = crumbs([("/", "Home"), (None, p["title"])])
             eyebrow = f'<p class="eyebrow">{esc("Take part" if slug in ACT else SITE_NAME)}</p>'
             pn = ""
+        import re as _re
+        figs = _re.findall(r"<figure>.*?</figure>", body_html, _re.S)
+        if len(figs) >= 4:
+            body_html = _re.sub(r"((?:<figure>.*?</figure>\s*){4,})",
+                lambda m: '<div class="photogrid">' + m.group(1) + "</div>", body_html, flags=_re.S)
+        imgblocks = _re.findall(r"<h3><a [^>]*><img.*?</a></h3>", body_html, _re.S)
+        if len(imgblocks) >= 4:
+            body_html = _re.sub(r"((?:<h3><a [^>]*><img.*?</a></h3>\s*){4,})",
+                lambda m: '<div class="photogrid">' + m.group(1) + "</div>", body_html, flags=_re.S)
         body = f"""<div class="pagebody"><div class="prose">{c}{eyebrow}
 <h1 class="pagetitle">{esc(p["title"])}</h1>
 {body_html}
@@ -337,16 +333,11 @@ def build():
           "/time-line/", body, current="/time-line/", ldjson=cld))
 
     # ---- News ----
-    arts = ""
-    for n in news:
-        arts += (f'<article><time datetime="{n["date"]}">{n["date"]}</time>'
-                 f'<h2 style="font-size:24px;margin:6px 0 10px">{esc(n["title"])}</h2>'
-                 f'{render_md(n["body"])}</article>')
     c, cld = crumbs([("/", "Home"), (None, "News")])
     body = f"""<div class="pagebody"><div class="prose">{c}
 <p class="eyebrow">Updates</p>
 <h1 class="pagetitle">News</h1>
-<div class="newslist">{arts}</div>
+<p>News and updates about the market are recorded on the <a href="/time-line/">Time Line</a>.</p>
 </div></div>"""
     write("/news/index.html", shell(f"News | {SITE_NAME}",
           "Updates and recovered news items about the Gujari Bazaar.", "/news/", body,
